@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Cash Reward — Welcome Mystery Box</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          keyframes: {
+            gentleFloat: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-6px)' },
+            },
+            boxShake: {
+              '0%, 100%': { transform: 'rotate(0deg) scale(1)' },
+              '15%': { transform: 'rotate(-7deg) scale(1.04)' },
+              '30%': { transform: 'rotate(7deg) scale(1.05)' },
+              '45%': { transform: 'rotate(-5deg) scale(1.06)' },
+              '60%': { transform: 'rotate(5deg) scale(1.06)' },
+              '75%': { transform: 'rotate(-2deg) scale(1.03)' },
+            },
+            revealUp: {
+              '0%': { opacity: '0', transform: 'translateY(12px) scale(0.96)' },
+              '100%': { opacity: '1', transform: 'translateY(0) scale(1)' },
+            },
+          },
+          animation: {
+            gentleFloat: 'gentleFloat 3s ease-in-out infinite',
+            boxShake: 'boxShake 0.65s cubic-bezier(0.36, 0.07, 0.19, 0.97) both',
+            revealUp: 'revealUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #0b0f19;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.12), transparent 55%),
+        radial-gradient(circle at 85% 90%, rgba(245, 158, 11, 0.08), transparent 45%);
+      color: #f8fafc;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .fintech-card {
+      background: linear-gradient(180deg, rgba(23, 31, 48, 0.96) 0%, rgba(15, 21, 34, 0.98) 100%);
+      box-shadow:
+        0 24px 60px -15px rgba(0, 0, 0, 0.7),
+        0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+
+    .gift-glow {
+      box-shadow: 0 16px 36px -8px rgba(245, 158, 11, 0.35);
+    }
+
+    .reward-glow {
+      box-shadow: 0 16px 36px -8px rgba(16, 185, 129, 0.3);
+    }
+
+    /* Confetti particle styling */
+    .sparkle-particle {
+      position: fixed;
+      top: -12px;
+      pointer-events: none;
+      z-index: 60;
+      border-radius: 2px;
+      animation: particleDrop linear forwards;
+    }
+
+    @keyframes particleDrop {
+      0% {
+        transform: translateY(0) rotate(0deg) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(105vh) rotate(680deg) scale(0.75);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between px-4 py-6 sm:px-6">
+
+  <!-- Top Minimal Brand Bar -->
+  <header class="mx-auto flex w-full max-w-md items-center justify-between">
+    <div class="flex items-center gap-2.5">
+      <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500/15 border border-emerald-400/30 text-emerald-400">
+        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      </div>
+      <div>
+        <span class="block text-sm font-bold tracking-tight text-white">Free Cash Reward</span>
+        <span class="block text-[11px] text-slate-400">Verified Member Portal</span>
+      </div>
+    </div>
+
+    <div class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] font-medium text-slate-300">
+      Wallet: <strong id="headerBalance" class="text-emerald-400">₹0</strong>
+    </div>
+  </header>
+
+  <!-- Main Centerpiece: Standard Fintech Mystery Box Card -->
+  <main class="my-auto mx-auto w-full max-w-md py-6">
+    <section
+      class="fintech-card rounded-3xl p-6 sm:p-8 text-center relative overflow-hidden"
+      aria-labelledby="welcomeTitle"
+    >
+      <!-- Subtle Top Accent Line -->
+      <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-emerald-400 via-amber-400 to-emerald-400"></div>
+
+      <!-- Status Pill -->
+      <div class="inline-flex items-center gap-1.5 rounded-full border border-amber-400/25 bg-amber-400/10 px-3.5 py-1 text-xs font-semibold text-amber-300">
+        <span class="h-1.5 w-1.5 rounded-full bg-amber-400"></span>
+        <span>New User Welcome Gift</span>
+      </div>
+
+      <!-- Heading & Subtitle -->
+      <h1 id="welcomeTitle" class="mt-4 text-2xl sm:text-[26px] font-extrabold tracking-tight text-white">
+        Unlock Your Mystery Box
+      </h1>
+      <p id="welcomeSubtitle" class="mt-1.5 text-xs sm:text-sm text-slate-400 leading-relaxed max-w-xs mx-auto">
+        Box open karein aur apna instant <span class="text-slate-200 font-semibold">Welcome Cash Bonus</span> claim karein.
+      </p>
+
+      <!-- Interactive Mystery Box Visual (State 1: Closed) -->
+      <div id="closedBoxContainer" class="my-7 flex flex-col items-center">
+        <button
+          id="mysteryBoxBtn"
+          type="button"
+          onclick="handleOpenMysteryBox()"
+          aria-label="Open Mystery Box"
+          class="group relative flex h-36 w-36 items-center justify-center rounded-3xl border border-amber-300/35 bg-gradient-to-b from-amber-400/20 via-amber-500/10 to-slate-900/90 gift-glow animate-gentleFloat hover:border-amber-300/60 focus:outline-none focus:ring-2 focus:ring-amber-400/50 transition cursor-pointer"
+        >
+          <!-- Clean Premium SVG Gift Box Illustration -->
+          <div class="relative flex flex-col items-center">
+            <svg class="h-20 w-20 text-amber-400 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 64 64" fill="none">
+              <!-- Ribbon Loops -->
+              <path d="M32 20C32 20 22 10 17 15C12 20 23 22 32 20Z" fill="#FBBF24" />
+              <path d="M32 20C32 20 42 10 47 15C52 20 41 22 32 20Z" fill="#F59E0B" />
+              <!-- Box Lid -->
+              <rect x="10" y="20" width="44" height="9" rx="3" fill="#F59E0B" />
+              <rect x="29" y="20" width="6" height="9" fill="#FEF3C7" />
+              <!-- Box Body -->
+              <rect x="13" y="29" width="38" height="25" rx="4" fill="#D97706" />
+              <rect x="13" y="29" width="38" height="4" fill="#B45309" opacity="0.5" />
+              <!-- Vertical Ribbon -->
+              <rect x="29" y="29" width="6" height="25" fill="#FDE68A" />
+            </svg>
+            <span class="mt-1 text-[11px] font-semibold uppercase tracking-widest text-amber-200/90">
+              Tap Box
+            </span>
+          </div>
+        </button>
+      </div>
+
+      <!-- Revealed Reward Card (State 2: Opened — Hidden Initially) -->
+      <div id="revealedRewardContainer" class="hidden my-6 animate-revealUp">
+        <div class="mx-auto max-w-xs rounded-2xl border border-emerald-400/35 bg-gradient-to-b from-emerald-500/15 to-emerald-950/30 p-5 reward-glow">
+          <div class="mx-auto mb-2.5 flex h-11 w-11 items-center justify-center rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300">
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-emerald-300">
+            Congratulations! Bonus Unlocked
+          </p>
+          <div class="mt-1 flex items-baseline justify-center gap-1">
+            <span class="text-4xl sm:text-5xl font-extrabold tracking-tight text-white">₹80</span>
+            <span class="text-xs font-semibold text-emerald-300">INR</span>
+          </div>
+          <p class="mt-1.5 text-xs text-slate-300">
+            <strong class="text-white">₹80 Welcome Bonus</strong> aapke wallet mein credit ho gaya hai.
+          </p>
+        </div>
+      </div>
+
+      <!-- Primary Action Button -->
+      <div class="space-y-3">
+        <button
+          id="openBoxActionBtn"
+          type="button"
+          onclick="handleOpenMysteryBox()"
+          class="w-full rounded-2xl bg-gradient-to-r from-amber-400 to-amber-500 py-3.5 px-5 text-sm font-bold text-slate-950 shadow-lg shadow-amber-500/25 hover:brightness-105 active:scale-[0.99] transition cursor-pointer"
+        >
+          Open Mystery Box
+        </button>
+
+        <button
+          id="continueBtn"
+          type="button"
+          onclick="handleContinueRedirect()"
+          class="hidden w-full rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-400 py-3.5 px-5 text-sm font-bold text-slate-950 shadow-lg shadow-emerald-500/25 hover:brightness-105 active:scale-[0.99] transition cursor-pointer flex items-center justify-center gap-2"
+        >
+          <span>Continue</span>
+          <svg class="h-4 w-4 stroke-[2.5]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Trust / Security Footer Note -->
+      <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-center gap-2 text-[11px] text-slate-400">
+        <svg class="h-3.5 w-3.5 text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+        </svg>
+        <span>Instant Wallet Credit • 100% Free Joining</span>
+      </div>
+    </section>
+
+    <!-- Fallback Notification Banner (Shown if preview sandbox blocks/lacks home.html) -->
+    <div
+      id="redirectFallbackBanner"
+      class="hidden mt-4 rounded-2xl border border-sky-400/35 bg-sky-950/90 p-4 text-xs text-sky-100 shadow-xl animate-revealUp"
+      role="status"
+    >
+      <div class="flex items-start gap-2.5">
+        <span class="text-base leading-none">ℹ️</span>
+        <div class="space-y-1">
+          <p class="font-bold text-white">Redirecting to <code class="text-emerald-300">home.html</code>...</p>
+          <p class="text-sky-200/90 leading-relaxed">
+            Aapka <strong>₹80 bonus</strong> <code class="text-amber-300">localStorage</code> mein save ho chuka hai. Agar aap single-file preview mein hain jahan <code>home.html</code> maujood nahi hai, toh apni website folder mein <code>home.html</code> file rakhne par ye automatically wahan open ho jayega.
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="mx-auto w-full max-w-md text-center text-[11px] text-slate-500">
+    © 2026 Free Cash Reward. All rights reserved.
+  </footer>
+
+  <script>
+    /* =========================================================================
+       FREE CASH REWARD — MYSTERY BOX & REDIRECT LOGIC
+       ========================================================================= */
+
+    const BONUS_AMOUNT = 80;
+    let isOpening = false;
+    let isOpened = false;
+
+    /**
+     * Save ₹80 bonus into localStorage so home.html can read it directly.
+     */
+    function persistBonusToStorage() {
+      try {
+        localStorage.setItem('fcr_bonus', String(BONUS_AMOUNT));
+        localStorage.setItem('fcr_mystery_opened', 'true');
+
+        // Also update wallet balance key if used across pages
+        const existingBalance = Number(localStorage.getItem('fcr_wallet_balance') || 0);
+        const updatedBalance = existingBalance >= BONUS_AMOUNT ? existingBalance : BONUS_AMOUNT;
+        localStorage.setItem('fcr_wallet_balance', String(updatedBalance));
+      } catch (err) {
+        console.warn('localStorage unavailable:', err);
+      }
+    }
+
+    /**
+     * Subtle celebratory confetti/sparkle particles
+     */
+    function triggerSparkles(count = 26) {
+      const palette = ['#10b981', '#fbbf24', '#34d399', '#f59e0b', '#e2e8f0'];
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('div');
+        el.className = 'sparkle-particle';
+        el.style.left = `${Math.random() * 100}vw`;
+        el.style.width = `${5 + Math.random() * 6}px`;
+        el.style.height = `${7 + Math.random() * 8}px`;
+        el.style.backgroundColor = palette[i % palette.length];
+        el.style.animationDuration = `${1.3 + Math.random() * 1.1}s`;
+        el.style.animationDelay = `${Math.random() * 0.2}s`;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 2600);
+      }
+    }
+
+    /**
+     * Plays smooth shake/opening animation and reveals ₹80 Welcome Bonus
+     */
+    function handleOpenMysteryBox() {
+      if (isOpening || isOpened) return;
+      isOpening = true;
+
+      const boxBtn = document.getElementById('mysteryBoxBtn');
+      const openActionBtn = document.getElementById('openBoxActionBtn');
+
+      // Disable button and play opening shake animation
+      openActionBtn.disabled = true;
+      openActionBtn.textContent = 'Opening Box...';
+      openActionBtn.classList.add('opacity-80', 'cursor-wait');
+
+      boxBtn.classList.remove('animate-gentleFloat');
+      boxBtn.classList.add('animate-boxShake');
+
+      setTimeout(() => {
+        isOpening = false;
+        isOpened = true;
+
+        // Persist ₹80 bonus
+        persistBonusToStorage();
+
+        // Update header wallet display
+        document.getElementById('headerBalance').textContent = `₹${BONUS_AMOUNT}`;
+
+        // Transition UI from closed box to ₹80 reward card
+        document.getElementById('closedBoxContainer').classList.add('hidden');
+        document.getElementById('revealedRewardContainer').classList.remove('hidden');
+
+        // Update headings & swap primary CTA to Continue
+        document.getElementById('welcomeTitle').textContent = '₹80 Bonus Claimed!';
+        document.getElementById('welcomeSubtitle').innerHTML =
+          'Aapka welcome reward ready hai. Dashboard par jaane ke liye <strong class="text-white">Continue</strong> dabayein.';
+
+        openActionBtn.classList.add('hidden');
+        const continueBtn = document.getElementById('continueBtn');
+        continueBtn.classList.remove('hidden');
+
+        triggerSparkles(30);
+      }, 650);
+    }
+
+    /**
+     * Redirects user to home.html on Continue click, with a helpful fallback notice
+     * if running inside an isolated preview environment without home.html.
+     */
+    function handleContinueRedirect() {
+      persistBonusToStorage();
+
+      const continueBtn = document.getElementById('continueBtn');
+      continueBtn.disabled = true;
+      continueBtn.innerHTML = '<span>Redirecting to home.html...</span>';
+
+      // Show fallback banner after a brief moment in case sandbox blocks relative navigation
+      setTimeout(() => {
+        const fallbackBanner = document.getElementById('redirectFallbackBanner');
+        if (fallbackBanner) {
+          fallbackBanner.classList.remove('hidden');
+        }
+        continueBtn.disabled = false;
+        continueBtn.innerHTML = `
+          <span>Continue</span>
+          <svg class="h-4 w-4 stroke-[2.5]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        `;
+      }, 900);
+
+      // Execute real redirect to home.html
+      try {
+        window.location.href = 'home.html';
+      } catch (err) {
+        console.error('Redirect error:', err);
+      }
+    }
+
+    // Initialize state cleanly on load
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        const alreadyOpened = localStorage.getItem('fcr_mystery_opened') === 'true';
+        const savedBonus = Number(localStorage.getItem('fcr_bonus') || 0);
+        if (alreadyOpened && savedBonus > 0) {
+          document.getElementById('headerBalance').textContent = `₹${savedBonus}`;
+        }
+      } catch (err) {
+        // Ignore storage errors in restricted environments
+      }
+    });
+  </script>
+</body>
+</html>
