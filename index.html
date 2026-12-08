@@ -3,412 +3,398 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Free Cash Reward — Welcome Mystery Box</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-          },
-          keyframes: {
-            gentleFloat: {
-              '0%, 100%': { transform: 'translateY(0px)' },
-              '50%': { transform: 'translateY(-8px)' },
-            },
-            boxShake: {
-              '0%, 100%': { transform: 'rotate(0deg) scale(1)' },
-              '15%': { transform: 'rotate(-7deg) scale(1.04)' },
-              '30%': { transform: 'rotate(7deg) scale(1.06)' },
-              '45%': { transform: 'rotate(-5deg) scale(1.06)' },
-              '60%': { transform: 'rotate(5deg) scale(1.07)' },
-              '75%': { transform: 'rotate(-2deg) scale(1.03)' },
-            },
-            lidPop: {
-              '0%': { transform: 'translateY(0) rotate(0deg)', opacity: '1' },
-              '100%': { transform: 'translateY(-30px) rotate(-14deg)', opacity: '0' },
-            },
-            revealUp: {
-              '0%': { opacity: '0', transform: 'translateY(14px) scale(0.96)' },
-              '100%': { opacity: '1', transform: 'translateY(0) scale(1)' },
-            },
-            shimmerSweep: {
-              '0%': { transform: 'translateX(-140%) skewX(-20deg)' },
-              '100%': { transform: 'translateX(220%) skewX(-20deg)' },
-            },
-          },
-          animation: {
-            gentleFloat: 'gentleFloat 3.2s ease-in-out infinite',
-            boxShake: 'boxShake 0.65s cubic-bezier(0.36, 0.07, 0.19, 0.97) both',
-            lidPop: 'lidPop 0.35s ease-out forwards',
-            revealUp: 'revealUp 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards',
-            shimmerSweep: 'shimmerSweep 2.6s ease-in-out infinite',
-          },
-        },
-      },
-    };
-  </script>
+  <title>Reward App • Device Verification</title>
   <style>
+    :root {
+      --bg-outer: #050a14;
+      --bg-card: #0b1322;
+      --bg-surface: #101b30;
+      --border: rgba(255, 255, 255, 0.08);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --emerald: #10b981;
+      --emerald-bg: rgba(16, 185, 129, 0.12);
+      --emerald-border: rgba(16, 185, 129, 0.32);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.12);
+      --amber-border: rgba(245, 158, 11, 0.32);
+      --cta-grad: linear-gradient(90deg, #1d9bf0 0%, #4f46e5 100%);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    }
+
     body {
-      background-color: #070b14;
-      background-image:
-        radial-gradient(circle at 50% -10%, rgba(16, 185, 129, 0.16), transparent 55%),
-        radial-gradient(circle at 85% 95%, rgba(245, 158, 11, 0.12), transparent 50%),
-        radial-gradient(circle at 12% 80%, rgba(225, 29, 72, 0.08), transparent 45%);
-      color: #f8fafc;
-      -webkit-tap-highlight-color: transparent;
+      background: radial-gradient(circle at 50% 0%, #101e38 0%, var(--bg-outer) 72%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
     }
 
-    .fintech-card {
-      background: linear-gradient(165deg, rgba(25, 35, 56, 0.86) 0%, rgba(12, 18, 30, 0.95) 100%);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      box-shadow:
-        0 28px 70px -15px rgba(0, 0, 0, 0.78),
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.12),
-        0 0 0 1px rgba(255, 255, 255, 0.06);
+    .card {
+      width: 100%;
+      max-width: 390px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      box-shadow: 0 25px 65px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
     }
 
-    .gift-stage {
-      background: radial-gradient(circle at 50% 48%, rgba(251, 191, 36, 0.24), rgba(225, 29, 72, 0.09) 55%, transparent 76%);
+    .header {
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.015);
     }
 
-    .gift-3d-shell {
-      background: linear-gradient(155deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.02) 100%);
-      box-shadow:
-        0 22px 44px -10px rgba(245, 158, 11, 0.36),
-        0 12px 26px -12px rgba(225, 29, 72, 0.32),
-        inset 0 1px 1px rgba(255, 255, 255, 0.24);
+    .profile {
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
 
-    .reward-glow {
-      box-shadow:
-        0 20px 44px -12px rgba(16, 185, 129, 0.35),
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      background: var(--bg-surface);
+      flex-shrink: 0;
     }
 
-    .sparkle-particle {
-      position: fixed;
-      top: -12px;
-      pointer-events: none;
-      z-index: 60;
-      border-radius: 2px;
-      animation: particleDrop linear forwards;
+    .profile-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+      letter-spacing: -0.1px;
     }
 
-    @keyframes particleDrop {
-      0% {
-        transform: translateY(0) rotate(0deg) scale(1);
-        opacity: 1;
-      }
-      100% {
-        transform: translateY(105vh) rotate(680deg) scale(0.75);
-        opacity: 0;
-      }
+    .icon-pill {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+    }
+
+    .body {
+      padding: 32px 24px 34px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      color: var(--amber);
+      margin-bottom: 26px;
+      transition: all 0.3s ease;
+    }
+
+    .status-badge.verified {
+      background: var(--emerald-bg);
+      border-color: var(--emerald-border);
+      color: var(--emerald);
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+      box-shadow: 0 0 8px currentColor;
+    }
+
+    .circle-badge {
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #152238 0%, #0e1726 100%);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      display: grid;
+      place-items: center;
+      margin-bottom: 24px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .spinner {
+      width: 44px;
+      height: 44px;
+      border: 3.5px solid rgba(245, 158, 11, 0.2);
+      border-top-color: var(--amber);
+      border-radius: 50%;
+      animation: spin 0.85s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .shield {
+      display: none;
+      width: 42px;
+      height: 42px;
+      color: var(--emerald);
+      filter: drop-shadow(0 0 10px rgba(16, 185, 129, 0.35));
+    }
+
+    .heading {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      margin-bottom: 8px;
+    }
+
+    .subtext {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      max-width: 280px;
+      margin-bottom: 26px;
+    }
+
+    .progress-box {
+      width: 100%;
+      max-width: 260px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: var(--bg-surface);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--amber), var(--emerald));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .progress-label {
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    .human-box {
+      display: none;
+      width: 100%;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .human-box.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .cta-btn {
+      width: 100%;
+      background: var(--cta-grad);
+      color: #ffffff;
+      border: none;
+      border-radius: 14px;
+      padding: 15px 18px;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(59, 130, 246, 0.32);
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .cta-btn:hover {
+      opacity: 0.95;
+    }
+
+    .cta-btn:active {
+      transform: scale(0.985);
+    }
+
+    .status-note {
+      font-size: 12px;
+      color: #38bdf8;
+      min-height: 18px;
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col justify-between px-4 py-6 sm:px-6">
+<body>
+  <div class="card">
+    <div class="header">
+      <div class="profile">
+        <img
+          src="https://github.com/JackPotClub/automatic-doodle/blob/8d6f46218ed86cfeaa2dd1cdd830d6b0dc7ecb48/file_00000000d0c882118067515721ff840b.png?raw=true"
+          alt="Reward App Logo"
+          class="avatar"
+        />
+        <div class="profile-title">Reward App</div>
+      </div>
+      <div class="icon-pill">☀</div>
+    </div>
 
-  <!-- Top Minimal Brand Bar (Balance removed) -->
-  <header class="mx-auto flex w-full max-w-md items-center justify-between">
-    <div class="flex items-center gap-2.5">
-      <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500/15 border border-emerald-400/30 text-emerald-400 shadow-inner">
-        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+    <div class="body">
+      <div class="status-badge" id="statusBadge">
+        <span class="dot"></span>
+        <span id="statusLabel">CHECKING DEVICE</span>
+      </div>
+
+      <div class="circle-badge">
+        <div class="spinner" id="spinner"></div>
+        <svg class="shield" id="shieldIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          <path d="m9 12 2 2 4-4"></path>
         </svg>
       </div>
-      <div>
-        <span class="block text-sm font-bold tracking-tight text-white">Free Cash Reward</span>
-        <span class="block text-[11px] text-slate-400">Verified Member Portal</span>
-      </div>
-    </div>
-  </header>
 
-  <!-- Main Centerpiece -->
-  <main class="my-auto mx-auto w-full max-w-md py-6">
-    <section
-      class="fintech-card rounded-3xl p-6 sm:p-8 text-center relative overflow-hidden"
-      aria-labelledby="welcomeTitle"
-    >
-      <div class="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-amber-300 to-transparent opacity-80"></div>
-
-      <div class="inline-flex items-center gap-1.5 rounded-full border border-amber-400/30 bg-amber-400/10 px-3.5 py-1 text-xs font-semibold text-amber-300">
-        <span class="h-1.5 w-1.5 rounded-full bg-amber-400 animate-pulse"></span>
-        <span>New User Welcome Gift</span>
-      </div>
-
-      <h1 id="welcomeTitle" class="mt-4 text-2xl sm:text-[27px] font-extrabold tracking-tight text-white">
-        Unlock Your Mystery Box
-      </h1>
-      <p id="welcomeSubtitle" class="mt-1.5 text-xs sm:text-sm text-slate-300/85 leading-relaxed max-w-xs mx-auto">
-        Box open karein aur apna instant <span class="text-amber-300 font-semibold">Welcome Cash Bonus</span> claim karein.
+      <h1 class="heading" id="headingText">Device Verification</h1>
+      <p class="subtext" id="subtext">
+        Checking device security and session status. Please wait a moment.
       </p>
 
-      <!-- State 1: Refined 3D-Styled Gift Box -->
-      <div id="closedBoxContainer" class="my-7 flex flex-col items-center gift-stage py-4 rounded-3xl">
-        <button
-          id="mysteryBoxBtn"
-          type="button"
-          onclick="handleOpenMysteryBox()"
-          aria-label="Open Mystery Box"
-          class="group relative flex h-44 w-44 items-center justify-center rounded-[30px] border border-amber-300/40 gift-3d-shell animate-gentleFloat hover:border-amber-200/75 hover:scale-[1.03] focus:outline-none focus:ring-2 focus:ring-amber-400/60 transition-all duration-300 cursor-pointer overflow-hidden"
-        >
-          <div class="pointer-events-none absolute inset-0 w-1/2 bg-gradient-to-r from-transparent via-white/25 to-transparent animate-shimmerSweep"></div>
-
-          <!-- Ground Shadow Ellipse -->
-          <div class="pointer-events-none absolute bottom-5 h-3 w-24 rounded-full bg-black/55 blur-md transition-transform duration-300 group-hover:scale-110"></div>
-
-          <div class="relative flex flex-col items-center -mt-1">
-            <svg class="h-28 w-28 drop-shadow-[0_14px_20px_rgba(245,158,11,0.38)] transition-transform duration-300 group-hover:scale-105" viewBox="0 0 96 96" fill="none">
-              <defs>
-                <linearGradient id="boxBodyLeft" x1="20" y1="42" x2="48" y2="80" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#FB7185" />
-                  <stop offset="55%" stop-color="#E11D48" />
-                  <stop offset="100%" stop-color="#9F1239" />
-                </linearGradient>
-                <linearGradient id="boxBodyRight" x1="48" y1="42" x2="76" y2="80" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#E11D48" />
-                  <stop offset="100%" stop-color="#881337" />
-                </linearGradient>
-                <linearGradient id="boxLidTop" x1="16" y1="28" x2="80" y2="41" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#FDA4AF" />
-                  <stop offset="45%" stop-color="#F43F5E" />
-                  <stop offset="100%" stop-color="#BE123C" />
-                </linearGradient>
-                <linearGradient id="goldRibbonVert" x1="48" y1="16" x2="48" y2="80" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#FEF9C3" />
-                  <stop offset="45%" stop-color="#FBBF24" />
-                  <stop offset="100%" stop-color="#B45309" />
-                </linearGradient>
-                <linearGradient id="goldBowGrad" x1="22" y1="14" x2="74" y2="30" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#FEF08A" />
-                  <stop offset="50%" stop-color="#F59E0B" />
-                  <stop offset="100%" stop-color="#D97706" />
-                </linearGradient>
-              </defs>
-
-              <!-- Animated Lid + Satin Bow -->
-              <g id="giftLidGroup" class="origin-bottom">
-                <!-- Left & Right Bow Loops -->
-                <path d="M48 28C43 16 25 11 21 18C17 25 31 30 48 28Z" fill="url(#goldBowGrad)" stroke="#FEF9C3" stroke-opacity="0.45" stroke-width="0.8" />
-                <path d="M48 28C53 16 71 11 75 18C79 25 65 30 48 28Z" fill="url(#goldBowGrad)" stroke="#FEF9C3" stroke-opacity="0.45" stroke-width="0.8" />
-                <!-- Ribbon Tails -->
-                <path d="M45 29L37 36L42 36L48 30Z" fill="#FBBF24" opacity="0.9" />
-                <path d="M51 29L59 36L54 36L48 30Z" fill="#D97706" opacity="0.9" />
-                <!-- Bow Center Knot -->
-                <rect x="43" y="23.5" width="10" height="8.5" rx="3" fill="#FEF08A" stroke="#B45309" stroke-width="1.4" />
-
-                <!-- Lid Base -->
-                <rect x="15" y="30" width="66" height="12" rx="4.5" fill="url(#boxLidTop)" stroke="#FECDD3" stroke-opacity="0.4" />
-                <!-- Lid Vertical Ribbon -->
-                <rect x="43" y="30" width="10" height="12" fill="url(#goldRibbonVert)" />
-              </g>
-
-              <!-- Box Body (Left & Right 3D Shading) -->
-              <path d="M20 42H48V80H24C21.7909 80 20 78.2091 20 76V42Z" fill="url(#boxBodyLeft)" />
-              <path d="M48 42H76V76C76 78.2091 74.2091 80 72 80H48V42Z" fill="url(#boxBodyRight)" />
-              <rect x="20" y="42" width="56" height="38" rx="5.5" stroke="#FDA4AF" stroke-opacity="0.22" />
-
-              <!-- Shadow under Lid -->
-              <rect x="20" y="42" width="56" height="5" fill="#4C0519" opacity="0.45" />
-
-              <!-- Vertical Ribbon on Body -->
-              <rect x="43" y="42" width="10" height="38" fill="url(#goldRibbonVert)" />
-              <!-- Subtle Highlight Line on Ribbon -->
-              <line x1="45.5" y1="43" x2="45.5" y2="79" stroke="#FEF9C3" stroke-opacity="0.45" stroke-width="1" />
-            </svg>
-
-            <span class="mt-0.5 inline-flex items-center gap-1 rounded-full bg-amber-400/15 border border-amber-300/35 px-3 py-0.5 text-[10px] font-bold uppercase tracking-widest text-amber-200">
-              Tap to Open
-            </span>
-          </div>
-        </button>
-      </div>
-
-      <!-- State 2: Revealed Reward Card -->
-      <div id="revealedRewardContainer" class="hidden my-6 animate-revealUp">
-        <div class="mx-auto max-w-xs rounded-2xl border border-emerald-400/40 bg-gradient-to-b from-emerald-500/20 via-emerald-950/35 to-slate-950/60 p-5 reward-glow">
-          <div class="mx-auto mb-2.5 flex h-12 w-12 items-center justify-center rounded-full bg-emerald-400/20 border border-emerald-300/40 text-emerald-300">
-            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-            </svg>
-          </div>
-          <p class="text-[11px] font-bold uppercase tracking-widest text-emerald-300">
-            Congratulations! Bonus Unlocked
-          </p>
-          <div class="mt-1 flex items-baseline justify-center gap-1.5">
-            <span class="text-4xl sm:text-5xl font-extrabold tracking-tight text-white">₹80</span>
-            <span class="text-xs font-bold uppercase tracking-wider text-emerald-300">INR</span>
-          </div>
-          <p class="mt-2 text-xs text-slate-300">
-            <strong class="text-white">₹80 Welcome Bonus</strong> aapke wallet mein credit ho gaya hai.
-          </p>
+      <!-- Step 1: Simulated Device Verification -->
+      <div class="progress-box" id="processingBox">
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
         </div>
+        <div class="progress-label" id="progressLabel">Initializing check...</div>
       </div>
 
-      <!-- Action Buttons -->
-      <div class="space-y-3">
-        <button
-          id="openBoxActionBtn"
-          type="button"
-          onclick="handleOpenMysteryBox()"
-          class="w-full rounded-2xl bg-gradient-to-r from-amber-300 via-amber-400 to-amber-500 py-3.5 px-5 text-sm font-extrabold text-slate-950 shadow-lg shadow-amber-500/25 hover:brightness-105 active:scale-[0.99] transition cursor-pointer"
+      <!-- Step 2: Confirm You Are Human -->
+      <div class="human-box" id="humanBox">
+        <a
+          id="actionBtn"
+          href="https://t.me/+6b3UnK_n1eY4OWY1"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="cta-btn"
         >
-          Open Mystery Box
-        </button>
+          Click Here
+        </a>
 
-        <button
-          id="continueBtn"
-          type="button"
-          onclick="handleContinueRedirect()"
-          class="hidden w-full rounded-2xl bg-gradient-to-r from-emerald-400 via-emerald-500 to-teal-400 py-3.5 px-5 text-sm font-extrabold text-slate-950 shadow-lg shadow-emerald-500/25 hover:brightness-105 active:scale-[0.99] transition cursor-pointer flex items-center justify-center gap-2"
-        >
-          <span>Continue</span>
-          <svg class="h-4 w-4 stroke-[2.6]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-          </svg>
-        </button>
-      </div>
-
-      <!-- Trust Note -->
-      <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-center gap-2 text-[11px] text-slate-400">
-        <svg class="h-3.5 w-3.5 text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-        </svg>
-        <span>Instant Wallet Credit • 100% Free Joining</span>
-      </div>
-    </section>
-
-    <!-- Safe Status Banner -->
-    <div
-      id="redirectFallbackBanner"
-      class="hidden mt-4 rounded-2xl border border-emerald-400/30 bg-slate-900/95 p-4 text-xs text-slate-200 shadow-xl animate-revealUp"
-      role="status"
-    >
-      <div class="flex items-start gap-2.5">
-        <span class="text-base leading-none">✅</span>
-        <div class="space-y-1">
-          <p class="font-bold text-white">₹80 Bonus Saved (<code class="text-emerald-300">home.html</code> target)</p>
-          <p class="text-slate-300/90 leading-relaxed">
-            Aapka ₹80 welcome bonus save ho chuka hai. Live website folder mein ye <code class="text-amber-300">home.html</code> par open hoga.
-          </p>
-        </div>
+        <div class="status-note" id="statusNote"></div>
       </div>
     </div>
-  </main>
-
-  <footer class="mx-auto w-full max-w-md text-center text-[11px] text-slate-500">
-    © 2026 Free Cash Reward. All rights reserved.
-  </footer>
+  </div>
 
   <script>
-    const BONUS_AMOUNT = 80;
-    let isOpening = false;
-    let isOpened = false;
+    const TELEGRAM_URL = "https://t.me/+6b3UnK_n1eY4OWY1";
+    const HOME_PAGE = "hone.html";
 
-    const memoryStore = {};
+    const actionBtn = document.getElementById("actionBtn");
+    const statusBadge = document.getElementById("statusBadge");
+    const statusLabel = document.getElementById("statusLabel");
+    const spinner = document.getElementById("spinner");
+    const shieldIcon = document.getElementById("shieldIcon");
+    const headingText = document.getElementById("headingText");
+    const subtext = document.getElementById("subtext");
+    const processingBox = document.getElementById("processingBox");
+    const progressFill = document.getElementById("progressFill");
+    const progressLabel = document.getElementById("progressLabel");
+    const humanBox = document.getElementById("humanBox");
+    const statusNote = document.getElementById("statusNote");
 
-    function safeSet(key, value) {
-      memoryStore[key] = String(value);
-      try {
-        window.localStorage.setItem(key, String(value));
-      } catch (_) {}
-    }
+    actionBtn.href = TELEGRAM_URL;
 
-    function safeGet(key) {
-      try {
-        const val = window.localStorage.getItem(key);
-        if (val !== null) return val;
-      } catch (_) {}
-      return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : null;
-    }
+    // Simulated device verification sequence
+    const steps = [
+      { width: "35%", text: "Checking device details..." },
+      { width: "72%", text: "Validating session..." },
+      { width: "100%", text: "Preparing human check..." }
+    ];
 
-    function persistBonusToStorage() {
-      safeSet('fcr_bonus', BONUS_AMOUNT);
-      safeSet('fcr_mystery_opened', 'true');
-      const existingBalance = Number(safeGet('fcr_wallet_balance') || 0);
-      const updatedBalance = existingBalance >= BONUS_AMOUNT ? existingBalance : BONUS_AMOUNT;
-      safeSet('fcr_wallet_balance', updatedBalance);
-    }
-
-    function triggerSparkles(count = 28) {
-      const palette = ['#10b981', '#fbbf24', '#34d399', '#f59e0b', '#fb7185', '#fef08a'];
-      for (let i = 0; i < count; i++) {
-        const el = document.createElement('div');
-        el.className = 'sparkle-particle';
-        el.style.left = `${Math.random() * 100}vw`;
-        el.style.width = `${5 + Math.random() * 6}px`;
-        el.style.height = `${7 + Math.random() * 8}px`;
-        el.style.backgroundColor = palette[i % palette.length];
-        el.style.animationDuration = `${1.3 + Math.random() * 1.1}s`;
-        el.style.animationDelay = `${Math.random() * 0.2}s`;
-        document.body.appendChild(el);
-        setTimeout(() => {
-          if (el && el.parentNode) el.parentNode.removeChild(el);
-        }, 2600);
+    let index = 0;
+    const interval = setInterval(() => {
+      if (index < steps.length) {
+        progressFill.style.width = steps[index].width;
+        progressLabel.textContent = steps[index].text;
+        index++;
+      } else {
+        clearInterval(interval);
+        setTimeout(showHumanConfirmation, 450);
       }
+    }, 850);
+
+    function showHumanConfirmation() {
+      statusBadge.classList.add("verified");
+      statusLabel.textContent = "DEVICE VERIFIED";
+
+      spinner.style.display = "none";
+      shieldIcon.style.display = "block";
+
+      headingText.textContent = "Confirm You Are Human";
+      subtext.textContent = "Join the channel to continue.";
+
+      processingBox.style.display = "none";
+      humanBox.classList.add("active");
     }
 
-    function handleOpenMysteryBox() {
-      if (isOpening || isOpened) return;
-      isOpening = true;
+    // Automatic redirect after clicking "Click Here"
+    let hasClicked = false;
 
-      const boxBtn = document.getElementById('mysteryBoxBtn');
-      const lidGroup = document.getElementById('giftLidGroup');
-      const openActionBtn = document.getElementById('openBoxActionBtn');
+    function triggerRedirect() {
+      if (!hasClicked) return;
+      statusNote.textContent = "Verified! Redirecting...";
+      setTimeout(() => {
+        window.location.replace(HOME_PAGE);
+      }, 1200);
+    }
 
-      openActionBtn.disabled = true;
-      openActionBtn.textContent = 'Opening Box...';
-      openActionBtn.classList.add('opacity-80', 'cursor-wait');
-
-      boxBtn.classList.remove('animate-gentleFloat');
-      boxBtn.classList.add('animate-boxShake');
+    actionBtn.addEventListener("click", () => {
+      hasClicked = true;
+      statusNote.textContent = "Verifying join status...";
 
       setTimeout(() => {
-        if (lidGroup) lidGroup.classList.add('animate-lidPop');
-      }, 320);
+        window.location.replace(HOME_PAGE);
+      }, 2000);
+    });
 
-      setTimeout(() => {
-        isOpening = false;
-        isOpened = true;
-
-        persistBonusToStorage();
-
-        document.getElementById('closedBoxContainer').classList.add('hidden');
-        document.getElementById('revealedRewardContainer').classList.remove('hidden');
-
-        document.getElementById('welcomeTitle').textContent = '₹80 Bonus Claimed!';
-        document.getElementById('welcomeSubtitle').innerHTML =
-          'Aapka welcome reward ready hai. Aage jaane ke liye <strong class="text-white">Continue</strong> dabayein.';
-
-        openActionBtn.classList.add('hidden');
-        const continueBtn = document.getElementById('continueBtn');
-        continueBtn.classList.remove('hidden');
-
-        triggerSparkles(32);
-      }, 650);
-    }
-
-    function handleContinueRedirect() {
-      persistBonusToStorage();
-
-      const fallbackBanner = document.getElementById('redirectFallbackBanner');
-      if (fallbackBanner) {
-        fallbackBanner.classList.remove('hidden');
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible" && hasClicked) {
+        triggerRedirect();
       }
-
-      try {
-        const protocol = window.location.protocol;
-        if (protocol === 'http:' || protocol === 'https:') {
-          window.location.assign('home.html');
-        }
-      } catch (_) {}
-    }
+    });
   </script>
 </body>
 </html>
