@@ -3,195 +3,393 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Reward App • Device Verification</title>
+  <title>Reward App • Security Verification</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-outer: #050a14;
-      --bg-card: #0b1322;
-      --bg-surface: #101b30;
-      --border: rgba(255, 255, 255, 0.08);
-      --text-main: #f8fafc;
+      --bg-void: #02050c;
+      --card-surface: rgba(10, 16, 30, 0.88);
+      --glass-inner: rgba(255, 255, 255, 0.03);
+      --border-dim: rgba(255, 255, 255, 0.08);
+      --text-white: #f8fafc;
       --text-muted: #94a3b8;
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.14);
       --emerald: #10b981;
-      --emerald-bg: rgba(16, 185, 129, 0.12);
-      --emerald-border: rgba(16, 185, 129, 0.32);
-      --amber: #f59e0b;
-      --amber-bg: rgba(245, 158, 11, 0.12);
-      --amber-border: rgba(245, 158, 11, 0.32);
-      --cta-grad: linear-gradient(90deg, #1d9bf0 0%, #4f46e5 100%);
+      --emerald-soft: rgba(16, 185, 129, 0.15);
+      --accent-blue: #38bdf8;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
     body {
-      background: radial-gradient(circle at 50% 0%, #101e38 0%, var(--bg-outer) 72%);
-      color: var(--text-main);
+      background-color: var(--bg-void);
+      color: var(--text-white);
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 20px;
+      overflow: hidden;
+      position: relative;
     }
 
-    .card {
-      width: 100%;
-      max-width: 390px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 26px;
-      box-shadow: 0 25px 65px rgba(0, 0, 0, 0.65);
+    /* Ambient aurora orbs */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
       overflow: hidden;
     }
 
+    .aurora-1 {
+      position: absolute;
+      top: -15%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 520px;
+      height: 360px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.16) 0%, transparent 70%);
+      filter: blur(40px);
+    }
+
+    .aurora-2 {
+      position: absolute;
+      bottom: -15%;
+      right: -10%;
+      width: 420px;
+      height: 420px;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.16) 0%, transparent 70%);
+      filter: blur(50px);
+    }
+
+    /* Subtle cyber grid */
+    .grid-overlay {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+      background-size: 40px 40px;
+      mask-image: radial-gradient(circle at 50% 50%, black 25%, transparent 78%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Rotating Conic Border Frame */
+    @property --angle {
+      syntax: "<angle>";
+      initial-value: 0deg;
+      inherits: false;
+    }
+
+    .vault-frame {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 400px;
+      border-radius: 30px;
+      padding: 1.5px;
+      background: conic-gradient(
+        from var(--angle),
+        rgba(255, 255, 255, 0.06) 0%,
+        rgba(56, 189, 248, 0.45) 20%,
+        rgba(129, 140, 248, 0.45) 35%,
+        rgba(255, 255, 255, 0.05) 55%,
+        rgba(16, 185, 129, 0.35) 80%,
+        rgba(255, 255, 255, 0.06) 100%
+      );
+      animation: rotateBorder 8s linear infinite;
+      box-shadow:
+        0 35px 80px -15px rgba(0, 0, 0, 0.88),
+        0 0 50px -12px rgba(56, 189, 248, 0.22);
+      transition: transform 0.25s ease;
+    }
+
+    @keyframes rotateBorder {
+      to { --angle: 360deg; }
+    }
+
+    .card {
+      background: var(--card-surface);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      border-radius: 28.5px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Top specular highlight line */
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 15%;
+      right: 15%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+      pointer-events: none;
+    }
+
+    /* Header */
     .header {
-      padding: 16px 20px;
+      padding: 18px 22px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.015);
+      border-bottom: 1px solid var(--border-dim);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, transparent 100%);
     }
 
-    .profile {
+    .brand {
       display: flex;
       align-items: center;
       gap: 12px;
     }
 
-    .avatar {
-      width: 40px;
-      height: 40px;
+    .logo-ring {
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
-      object-fit: cover;
-      border: 1.5px solid rgba(255, 255, 255, 0.14);
-      background: var(--bg-surface);
+      padding: 2px;
+      background: linear-gradient(135deg, #38bdf8 0%, #6366f1 50%, #10b981 100%);
+      box-shadow: 0 4px 16px rgba(56, 189, 248, 0.28);
       flex-shrink: 0;
     }
 
-    .profile-title {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--text-main);
-      letter-spacing: -0.1px;
-    }
-
-    .icon-pill {
-      width: 34px;
-      height: 34px;
+    .logo-img {
+      width: 100%;
+      height: 100%;
       border-radius: 50%;
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      display: grid;
-      place-items: center;
-      font-size: 14px;
+      object-fit: cover;
+      display: block;
+      background: #080e1c;
     }
 
+    .brand-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      color: #ffffff;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .shield-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #7dd3fc;
+      letter-spacing: 0.4px;
+    }
+
+    /* Main Body */
     .body {
-      padding: 32px 24px 34px;
+      padding: 34px 26px 36px;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
     }
 
-    .status-badge {
+    .status-pill {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 6px 14px;
+      gap: 8px;
+      padding: 6px 16px;
       border-radius: 999px;
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.9px;
+      letter-spacing: 1.1px;
       text-transform: uppercase;
-      background: var(--amber-bg);
-      border: 1px solid var(--amber-border);
+      background: var(--amber-soft);
+      border: 1px solid rgba(251, 191, 36, 0.32);
       color: var(--amber);
-      margin-bottom: 26px;
-      transition: all 0.3s ease;
+      margin-bottom: 28px;
+      transition: all 0.35s ease;
     }
 
-    .status-badge.verified {
-      background: var(--emerald-bg);
-      border-color: var(--emerald-border);
+    .status-pill.verified {
+      background: var(--emerald-soft);
+      border-color: rgba(16, 185, 129, 0.38);
       color: var(--emerald);
+      box-shadow: 0 0 24px rgba(16, 185, 129, 0.18);
     }
 
-    .dot {
+    .pulse-dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
       background: currentColor;
-      box-shadow: 0 0 8px currentColor;
+      box-shadow: 0 0 10px currentColor;
+      animation: dotPulse 1.5s infinite;
     }
 
-    .circle-badge {
-      width: 104px;
-      height: 104px;
-      border-radius: 50%;
-      background: radial-gradient(circle, #152238 0%, #0e1726 100%);
-      border: 1px solid rgba(255, 255, 255, 0.06);
+    @keyframes dotPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(0.75); opacity: 0.4; }
+    }
+
+    /* Center Radar Scanner Orb */
+    .radar-stage {
+      position: relative;
+      width: 132px;
+      height: 132px;
       display: grid;
       place-items: center;
-      margin-bottom: 24px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+      margin-bottom: 26px;
     }
 
-    .spinner {
-      width: 44px;
-      height: 44px;
-      border: 3.5px solid rgba(245, 158, 11, 0.2);
-      border-top-color: var(--amber);
+    .radar-glow {
+      position: absolute;
+      inset: 4px;
       border-radius: 50%;
-      animation: spin 0.85s linear infinite;
+      background: radial-gradient(circle, rgba(251, 191, 36, 0.18) 0%, transparent 70%);
+      transition: background 0.4s ease;
     }
 
-    @keyframes spin {
+    .radar-glow.verified {
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.25) 0%, transparent 70%);
+    }
+
+    .orbit-ring {
+      position: absolute;
+      inset: 6px;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(251, 191, 36, 0.28);
+      animation: spinSlow 10s linear infinite;
+      transition: border-color 0.4s ease;
+    }
+
+    .orbit-ring.verified {
+      border-color: rgba(16, 185, 129, 0.35);
+      animation-duration: 18s;
+    }
+
+    @keyframes spinSlow {
       to { transform: rotate(360deg); }
     }
 
-    .shield {
+    .orb-core {
+      position: relative;
+      width: 98px;
+      height: 98px;
+      border-radius: 50%;
+      background: linear-gradient(155deg, #17243c 0%, #0a101d 100%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: grid;
+      place-items: center;
+      box-shadow:
+        inset 0 2px 10px rgba(255, 255, 255, 0.07),
+        0 16px 32px rgba(0, 0, 0, 0.5);
+    }
+
+    .spinner {
+      width: 46px;
+      height: 46px;
+      border: 3px solid rgba(251, 191, 36, 0.16);
+      border-top-color: var(--amber);
+      border-right-color: var(--amber);
+      border-radius: 50%;
+      animation: spinFast 0.78s cubic-bezier(0.55, 0.15, 0.45, 0.85) infinite;
+    }
+
+    @keyframes spinFast {
+      to { transform: rotate(360deg); }
+    }
+
+    .shield-svg {
       display: none;
-      width: 42px;
-      height: 42px;
+      width: 46px;
+      height: 46px;
       color: var(--emerald);
-      filter: drop-shadow(0 0 10px rgba(16, 185, 129, 0.35));
+      filter: drop-shadow(0 0 14px rgba(16, 185, 129, 0.5));
+      animation: shieldPop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes shieldPop {
+      from { opacity: 0; transform: scale(0.65); }
+      to { opacity: 1; transform: scale(1); }
     }
 
     .heading {
-      font-size: 21px;
+      font-size: 22.5px;
       font-weight: 800;
-      letter-spacing: -0.2px;
+      letter-spacing: -0.4px;
       margin-bottom: 8px;
+      background: linear-gradient(180deg, #ffffff 10%, #cbd5e1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .subtext {
       font-size: 13.5px;
       color: var(--text-muted);
-      line-height: 1.5;
-      max-width: 280px;
-      margin-bottom: 26px;
+      line-height: 1.55;
+      max-width: 285px;
+      margin-bottom: 28px;
     }
 
-    .progress-box {
+    /* Progress Telemetry Box */
+    .telemetry-box {
       width: 100%;
-      max-width: 260px;
+      background: var(--glass-inner);
+      border: 1px solid var(--border-dim);
+      border-radius: 16px;
+      padding: 14px 16px;
       display: flex;
       flex-direction: column;
-      align-items: center;
       gap: 10px;
+    }
+
+    .telemetry-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+    }
+
+    .step-msg {
+      color: #cbd5e1;
+      font-weight: 500;
+    }
+
+    .pct-counter {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--amber);
     }
 
     .progress-track {
       width: 100%;
       height: 6px;
-      background: var(--bg-surface);
+      background: rgba(255, 255, 255, 0.06);
       border-radius: 999px;
       overflow: hidden;
     }
@@ -199,54 +397,76 @@
     .progress-fill {
       width: 0%;
       height: 100%;
-      background: linear-gradient(90deg, var(--amber), var(--emerald));
+      background: linear-gradient(90deg, #f59e0b 0%, #38bdf8 50%, #10b981 100%);
       border-radius: 999px;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.45);
       transition: width 0.25s ease;
     }
 
-    .progress-label {
-      font-size: 12px;
-      color: #64748b;
-    }
-
-    .human-box {
+    /* Human Action Area */
+    .human-area {
       display: none;
       width: 100%;
       flex-direction: column;
       align-items: center;
       gap: 12px;
-      animation: fadeIn 0.3s ease;
+      animation: fadeSlide 0.35s ease;
     }
 
-    .human-box.active {
+    .human-area.active {
       display: flex;
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
     .cta-btn {
+      position: relative;
+      overflow: hidden;
       width: 100%;
-      background: var(--cta-grad);
+      background: linear-gradient(135deg, #0ea5e9 0%, #3b82f6 45%, #6366f1 100%);
       color: #ffffff;
-      border: none;
-      border-radius: 14px;
-      padding: 15px 18px;
-      font-size: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 16px;
+      padding: 16px 22px;
+      font-size: 15.5px;
       font-weight: 700;
+      letter-spacing: 0.2px;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 9px;
       cursor: pointer;
-      box-shadow: 0 10px 24px rgba(59, 130, 246, 0.32);
-      transition: transform 0.15s ease, opacity 0.2s ease;
+      box-shadow:
+        0 14px 30px -6px rgba(59, 130, 246, 0.55),
+        inset 0 1px 1px rgba(255, 255, 255, 0.35);
+      transition: transform 0.16s ease, box-shadow 0.2s ease;
+    }
+
+    .cta-btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 55%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      transform: skewX(-22deg);
+      animation: sweep 2.6s infinite;
+    }
+
+    @keyframes sweep {
+      0% { left: -120%; }
+      45%, 100% { left: 160%; }
     }
 
     .cta-btn:hover {
-      opacity: 0.95;
+      box-shadow:
+        0 18px 36px -6px rgba(59, 130, 246, 0.72),
+        inset 0 1px 1px rgba(255, 255, 255, 0.4);
     }
 
     .cta-btn:active {
@@ -255,65 +475,91 @@
 
     .status-note {
       font-size: 12px;
+      font-weight: 500;
       color: #38bdf8;
       min-height: 18px;
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <div class="header">
-      <div class="profile">
-        <img
-          src="https://github.com/JackPotClub/automatic-doodle/blob/8d6f46218ed86cfeaa2dd1cdd830d6b0dc7ecb48/file_00000000d0c882118067515721ff840b.png?raw=true"
-          alt="Reward App Logo"
-          class="avatar"
-        />
-        <div class="profile-title">Reward App</div>
-      </div>
-      <div class="icon-pill">☀</div>
-    </div>
+  <div class="ambient-bg">
+    <div class="aurora-1"></div>
+    <div class="aurora-2"></div>
+  </div>
+  <div class="grid-overlay"></div>
 
-    <div class="body">
-      <div class="status-badge" id="statusBadge">
-        <span class="dot"></span>
-        <span id="statusLabel">CHECKING DEVICE</span>
-      </div>
-
-      <div class="circle-badge">
-        <div class="spinner" id="spinner"></div>
-        <svg class="shield" id="shieldIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-          <path d="m9 12 2 2 4-4"></path>
-        </svg>
-      </div>
-
-      <h1 class="heading" id="headingText">Device Verification</h1>
-      <p class="subtext" id="subtext">
-        Checking device security and session status. Please wait a moment.
-      </p>
-
-      <!-- Step 1: Simulated Device Verification -->
-      <div class="progress-box" id="processingBox">
-        <div class="progress-track">
-          <div class="progress-fill" id="progressFill"></div>
+  <div class="vault-frame" id="vaultCard">
+    <div class="card">
+      <div class="header">
+        <div class="brand">
+          <div class="logo-ring">
+            <img
+              src="https://github.com/JackPotClub/automatic-doodle/blob/8d6f46218ed86cfeaa2dd1cdd830d6b0dc7ecb48/file_00000000d0c882118067515721ff840b.png?raw=true"
+              alt="Reward App"
+              class="logo-img"
+            />
+          </div>
+          <div class="brand-info">
+            <div class="brand-title">Reward App</div>
+            <div class="brand-sub">Security Gateway</div>
+          </div>
         </div>
-        <div class="progress-label" id="progressLabel">Initializing check...</div>
+
+        <div class="shield-chip">256-BIT</div>
       </div>
 
-      <!-- Step 2: Confirm You Are Human -->
-      <div class="human-box" id="humanBox">
-        <a
-          id="actionBtn"
-          href="https://t.me/+6b3UnK_n1eY4OWY1"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="cta-btn"
-        >
-          Click Here
-        </a>
+      <div class="body">
+        <div class="status-pill" id="statusPill">
+          <span class="pulse-dot"></span>
+          <span id="statusLabel">CHECKING DEVICE</span>
+        </div>
 
-        <div class="status-note" id="statusNote"></div>
+        <div class="radar-stage">
+          <div class="radar-glow" id="radarGlow"></div>
+          <div class="orbit-ring" id="orbitRing"></div>
+          <div class="orb-core">
+            <div class="spinner" id="spinner"></div>
+            <svg class="shield-svg" id="shieldIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <path d="m9 12 2 2 4-4"></path>
+            </svg>
+          </div>
+        </div>
+
+        <h1 class="heading" id="headingText">Device Verification</h1>
+        <p class="subtext" id="subtext">
+          Checking device security and session integrity. Please wait a moment.
+        </p>
+
+        <!-- Step 1: Simulated Device Verification -->
+        <div class="telemetry-box" id="processingBox">
+          <div class="telemetry-top">
+            <span class="step-msg" id="progressLabel">Initializing scan...</span>
+            <span class="pct-counter" id="pctCounter">0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+
+        <!-- Step 2: Confirm You Are Human -->
+        <div class="human-area" id="humanBox">
+          <a
+            id="actionBtn"
+            href="https://t.me/+6b3UnK_n1eY4OWY1"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="cta-btn"
+          >
+            <span>Click Here</span>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14"></path>
+              <path d="m12 5 7 7-7 7"></path>
+            </svg>
+          </a>
+
+          <div class="status-note" id="statusNote"></div>
+        </div>
       </div>
     </div>
   </div>
@@ -323,8 +569,10 @@
     const HOME_PAGE = "home.html";
 
     const actionBtn = document.getElementById("actionBtn");
-    const statusBadge = document.getElementById("statusBadge");
+    const statusPill = document.getElementById("statusPill");
     const statusLabel = document.getElementById("statusLabel");
+    const radarGlow = document.getElementById("radarGlow");
+    const orbitRing = document.getElementById("orbitRing");
     const spinner = document.getElementById("spinner");
     const shieldIcon = document.getElementById("shieldIcon");
     const headingText = document.getElementById("headingText");
@@ -332,33 +580,42 @@
     const processingBox = document.getElementById("processingBox");
     const progressFill = document.getElementById("progressFill");
     const progressLabel = document.getElementById("progressLabel");
+    const pctCounter = document.getElementById("pctCounter");
     const humanBox = document.getElementById("humanBox");
     const statusNote = document.getElementById("statusNote");
 
     actionBtn.href = TELEGRAM_URL;
 
-    // Simulated device verification sequence
-    const steps = [
-      { width: "35%", text: "Checking device details..." },
-      { width: "72%", text: "Validating session..." },
-      { width: "100%", text: "Preparing human check..." }
+    // Smooth simulated percentage & stage progression
+    let currentPct = 0;
+    const stageLabels = [
+      { max: 35, text: "Analyzing device signature..." },
+      { max: 75, text: "Verifying encrypted session..." },
+      { max: 100, text: "Finalizing security check..." }
     ];
 
-    let index = 0;
-    const interval = setInterval(() => {
-      if (index < steps.length) {
-        progressFill.style.width = steps[index].width;
-        progressLabel.textContent = steps[index].text;
-        index++;
-      } else {
-        clearInterval(interval);
-        setTimeout(showHumanConfirmation, 450);
+    const progressTimer = setInterval(() => {
+      currentPct += Math.floor(Math.random() * 7) + 4;
+      if (currentPct >= 100) {
+        currentPct = 100;
+        clearInterval(progressTimer);
+        setTimeout(showHumanConfirmation, 400);
       }
-    }, 850);
+
+      progressFill.style.width = currentPct + "%";
+      pctCounter.textContent = currentPct + "%";
+
+      const activeStage = stageLabels.find(s => currentPct <= s.max);
+      if (activeStage) {
+        progressLabel.textContent = activeStage.text;
+      }
+    }, 110);
 
     function showHumanConfirmation() {
-      statusBadge.classList.add("verified");
+      statusPill.classList.add("verified");
       statusLabel.textContent = "DEVICE VERIFIED";
+      radarGlow.classList.add("verified");
+      orbitRing.classList.add("verified");
 
       spinner.style.display = "none";
       shieldIcon.style.display = "block";
