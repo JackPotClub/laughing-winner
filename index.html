@@ -19,7 +19,6 @@
       --amber-soft: rgba(251, 191, 36, 0.14);
       --emerald: #10b981;
       --emerald-soft: rgba(16, 185, 129, 0.15);
-      --accent-blue: #38bdf8;
     }
 
     * {
@@ -41,7 +40,6 @@
       position: relative;
     }
 
-    /* Ambient aurora orbs */
     .ambient-bg {
       position: fixed;
       inset: 0;
@@ -71,7 +69,6 @@
       filter: blur(50px);
     }
 
-    /* Subtle cyber grid */
     .grid-overlay {
       position: fixed;
       inset: 0;
@@ -84,7 +81,6 @@
       z-index: 0;
     }
 
-    /* Rotating Conic Border Frame */
     @property --angle {
       syntax: "<angle>";
       initial-value: 0deg;
@@ -111,7 +107,6 @@
       box-shadow:
         0 35px 80px -15px rgba(0, 0, 0, 0.88),
         0 0 50px -12px rgba(56, 189, 248, 0.22);
-      transition: transform 0.25s ease;
     }
 
     @keyframes rotateBorder {
@@ -127,7 +122,6 @@
       position: relative;
     }
 
-    /* Top specular highlight line */
     .card::before {
       content: "";
       position: absolute;
@@ -139,7 +133,6 @@
       pointer-events: none;
     }
 
-    /* Header */
     .header {
       padding: 18px 22px;
       display: flex;
@@ -208,7 +201,6 @@
       letter-spacing: 0.4px;
     }
 
-    /* Main Body */
     .body {
       padding: 34px 26px 36px;
       display: flex;
@@ -255,7 +247,6 @@
       50% { transform: scale(0.75); opacity: 0.4; }
     }
 
-    /* Center Radar Scanner Orb */
     .radar-stage {
       position: relative;
       width: 132px;
@@ -338,9 +329,9 @@
     }
 
     .heading {
-      font-size: 22.5px;
+      font-size: 22px;
       font-weight: 800;
-      letter-spacing: -0.4px;
+      letter-spacing: -0.35px;
       margin-bottom: 8px;
       background: linear-gradient(180deg, #ffffff 10%, #cbd5e1 100%);
       -webkit-background-clip: text;
@@ -355,7 +346,6 @@
       margin-bottom: 28px;
     }
 
-    /* Progress Telemetry Box */
     .telemetry-box {
       width: 100%;
       background: var(--glass-inner);
@@ -403,8 +393,7 @@
       transition: width 0.25s ease;
     }
 
-    /* Human Action Area */
-    .human-area {
+    .continue-area {
       display: none;
       width: 100%;
       flex-direction: column;
@@ -413,7 +402,7 @@
       animation: fadeSlide 0.35s ease;
     }
 
-    .human-area.active {
+    .continue-area.active {
       display: flex;
     }
 
@@ -434,7 +423,6 @@
       font-size: 15.5px;
       font-weight: 700;
       letter-spacing: 0.2px;
-      text-decoration: none;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -476,7 +464,7 @@
     .status-note {
       font-size: 12px;
       font-weight: 500;
-      color: #38bdf8;
+      color: #10b981;
       min-height: 18px;
     }
   </style>
@@ -488,7 +476,7 @@
   </div>
   <div class="grid-overlay"></div>
 
-  <div class="vault-frame" id="vaultCard">
+  <div class="vault-frame">
     <div class="card">
       <div class="header">
         <div class="brand">
@@ -542,21 +530,15 @@
           </div>
         </div>
 
-        <!-- Step 2: Confirm You Are Human -->
-        <div class="human-area" id="humanBox">
-          <a
-            id="actionBtn"
-            href="https://t.me/+6b3UnK_n1eY4OWY1"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="cta-btn"
-          >
-            <span>Click Here</span>
+        <!-- Step 2: Verification Complete & Continue -->
+        <div class="continue-area" id="continueBox">
+          <button type="button" id="continueBtn" class="cta-btn">
+            <span>Continue</span>
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
               <path d="M5 12h14"></path>
               <path d="m12 5 7 7-7 7"></path>
             </svg>
-          </a>
+          </button>
 
           <div class="status-note" id="statusNote"></div>
         </div>
@@ -565,10 +547,8 @@
   </div>
 
   <script>
-    const TELEGRAM_URL = "https://t.me/+6b3UnK_n1eY4OWY1";
     const HOME_PAGE = "home.html";
 
-    const actionBtn = document.getElementById("actionBtn");
     const statusPill = document.getElementById("statusPill");
     const statusLabel = document.getElementById("statusLabel");
     const radarGlow = document.getElementById("radarGlow");
@@ -581,12 +561,10 @@
     const progressFill = document.getElementById("progressFill");
     const progressLabel = document.getElementById("progressLabel");
     const pctCounter = document.getElementById("pctCounter");
-    const humanBox = document.getElementById("humanBox");
+    const continueBox = document.getElementById("continueBox");
+    const continueBtn = document.getElementById("continueBtn");
     const statusNote = document.getElementById("statusNote");
 
-    actionBtn.href = TELEGRAM_URL;
-
-    // Smooth simulated percentage & stage progression
     let currentPct = 0;
     const stageLabels = [
       { max: 35, text: "Analyzing device signature..." },
@@ -599,7 +577,7 @@
       if (currentPct >= 100) {
         currentPct = 100;
         clearInterval(progressTimer);
-        setTimeout(showHumanConfirmation, 400);
+        setTimeout(showVerificationComplete, 400);
       }
 
       progressFill.style.width = currentPct + "%";
@@ -611,46 +589,28 @@
       }
     }, 110);
 
-    function showHumanConfirmation() {
+    function showVerificationComplete() {
       statusPill.classList.add("verified");
-      statusLabel.textContent = "DEVICE VERIFIED";
+      statusLabel.textContent = "VERIFIED";
       radarGlow.classList.add("verified");
       orbitRing.classList.add("verified");
 
       spinner.style.display = "none";
       shieldIcon.style.display = "block";
 
-      headingText.textContent = "Confirm You Are Human";
-      subtext.textContent = "Join the channel to continue.";
+      headingText.textContent = "Device Verification Complete";
+      subtext.textContent = "Your device is verified. Tap Continue to proceed.";
 
       processingBox.style.display = "none";
-      humanBox.classList.add("active");
+      continueBox.classList.add("active");
     }
 
-    // Automatic redirect after clicking "Click Here"
-    let hasClicked = false;
-
-    function triggerRedirect() {
-      if (!hasClicked) return;
-      statusNote.textContent = "Verified! Redirecting...";
+    continueBtn.addEventListener("click", () => {
+      continueBtn.disabled = true;
+      statusNote.textContent = "Redirecting to home.html...";
       setTimeout(() => {
         window.location.replace(HOME_PAGE);
-      }, 1200);
-    }
-
-    actionBtn.addEventListener("click", () => {
-      hasClicked = true;
-      statusNote.textContent = "Verifying join status...";
-
-      setTimeout(() => {
-        window.location.replace(HOME_PAGE);
-      }, 2000);
-    });
-
-    document.addEventListener("visibilitychange", () => {
-      if (document.visibilityState === "visible" && hasClicked) {
-        triggerRedirect();
-      }
+      }, 600);
     });
   </script>
 </body>
